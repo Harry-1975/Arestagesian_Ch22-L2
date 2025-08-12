@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farsi Vocabulary Challenge - Chapter 22_Lesson 2</title>
+<style>
+  body {
+    font-family: "Times New Roman", serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 10px;
+  }
+  h1, h2, #vocab-word, #context-section {
+    text-align: center;
+  }
+  h1 {
+    font-weight: bold;
+    font-size: 2.2rem;
+    margin-bottom: 0;
+  }
+  h2 {
+    font-weight: normal;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  #vocab-word {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  #answers {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  .answer-box {
+    color: white;
+    font-family: "Times New Roman", serif;
+    font-size: 1.3rem;
+    padding: 15px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .color-blue {
+    background-color: #2196f3;
+  }
+  .color-orange {
+    background-color: #ff9800;
+  }
+  .color-purple {
+    background-color: #9c27b0;
+  }
+  .answer-box.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .answer-box .feedback {
+    margin-left: 15px;
+    font-size: 1.5rem;
+  }
+  #context-section {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  #reveal-btn {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 7px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  #farsi-context {
+    filter: blur(5px);
+    font-size: 1.1rem;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    user-select: none;
+    min-height: 55px;
+    margin: 0 auto;
+    max-width: 600px;
+  }
+  #farsi-context.context-clear {
+    filter: none;
+    user-select: text;
+  }
+  #english-context {
+    margin-top: 10px;
+    font-style: italic;
+    color: #555;
+    min-height: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  audio {
+    width: 100%;
+    margin-top: 10px;
+    outline: none;
+  }
+  #navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  button {
+    font-family: "Times New Roman", serif;
+    font-size: 1rem;
+    padding: 10px 18px;
+    cursor: pointer;
+    background-color: #2196f3;
+    border: none;
+    border-radius: 6px;
+    color: white;
+  }
+  button:disabled {
+    background-color: #90caf9;
+    cursor: not-allowed;
+  }
+  #progress-text {
+    font-size: 1rem;
+  }
+  @media (max-width: 480px) {
+    body {
+      margin: 10px;
+    }
+    .answer-box {
+      font-size: 1rem;
+      padding: 12px 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Farsi Vocabulary Challenge</h1>
+<h2>Chapter 22_Lesson 2</h2>
+
+<div id="vocab-word">Loading...</div>
+
+<div id="answers"></div>
+
+<div id="context-section">
+  <button id="reveal-btn">Reveal Context</button>
+  <div id="farsi-context">...</div>
+  <div id="english-context"></div>
+  <audio id="audio-player" controls preload="none">
+    <source src="" type="audio/wav" />
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<div id="navigation">
+  <button id="back-btn">Back</button>
+  <div id="progress-text"></div>
+  <button id="next-btn">Next</button>
+</div>
+
+<script>
+  const totalWords = 24;
+  let currentIndex = 0;
+
+  const vocabData = [
+    {
+      word: "آهَنی",
+      correct: "iron (adjective)",
+      distractors: ["rescue worker", "memory"],
+      farsiContext: "پل آهَنی که سال‌ها پیش ساخته شده بود، هنوز در برابر جریان شدید آب رودخانه پابرجاست و همزمان، مسیر ارتباطی دو روستا را حفظ می‌کند",
+      englishContext: "The iron bridge that was built years ago still stands against the strong current of the river and simultaneously maintains the connection between two villages.",
+      audio: "01.wav"
+    },
+    {
+      word: "اُتاقِ فَرمان",
+      correct: "control room",
+      distractors: ["honor, glory", "order"],
+      farsiContext: "در اُتاقِ فَرمان، فرمانده با دقت تصاویر ماهواره‌ای را بررسی می‌کرد و همزمان تیم دیگری عملیات هوایی را انجام می داد",
+      englishContext: "In the control room, the commander carefully reviewed satellite images while another team conducted aerial operations.",
+      audio: "02.wav"
+    },
+    {
+      word: "اِفتِخار",
+      correct: "honor, glory",
+      distractors: ["exciting", "to conquer"],
+      farsiContext: "دفاع از کشور بزرگ‌ترین اِفتِخار یک سرباز است و زمانی که با شجاعت انجام شود، ماندگار می شود",
+      englishContext: "Defending the country is the greatest honor for a soldier, and when done with courage, it becomes everlasting.",
+      audio: "03.wav"
+    },
+    {
+      word: "اِمدادگَر",
+      correct: "rescue worker",
+      distractors: ["humanoid", "sample"],
+      farsiContext: "اِمدادگَر‌ان به سرعت وارد ساختمان فروریخته شدند و با وجود خطر پس‌لرزه‌ها، مجروحان را به بیرون ساختمان بردند",
+      englishContext: "The rescue workers quickly entered the collapsed building and, despite aftershocks, evacuated the injured outside.",
+      audio: "04.wav"
+    },
+    {
+      word: "اِنسان نَما",
+      correct: "humanoid",
+      distractors: ["creative", "to be considered"],
+      farsiContext: "ربات اِنسان نَمایی طراحی شده است که می‌تواند تجهیزات نظامی و پزشکی را حمل کند و حتی در مواقع اضطراری به سربازان در میدان جنگ کمک کند",
+      englishContext: "A humanoid robot has been designed that can carry military and medical equipment and even assist soldiers on the battlefield during emergencies.",
+      audio: "05.wav"
+    },
+    {
+      word: "بَرقَرار کَردَن",
+      correct: "to establish",
+      distractors: ["artificial intelligence", "pioneer"],
+      farsiContext: "نیروهای صلح‌بان تلاش کردند که در مناطق جنگی، مکان های امن  بَرقَرار کنند و پس از ایجاد ثبات، عملیات کمک‌رسانی انجام دهند",
+      englishContext: "Peacekeeping forces tried to establish safe zones in war zones and, after creating stability, conducted relief operations.",
+      audio: "06.wav"
+    },
+    {
+      word: "بِه عِبارَتی",
+      correct: "in other words",
+      distractors: ["amazing", "to fill a prescription"],
+      farsiContext: "شرایط جوی خطرناک بود، بِه عِبارَتی اگر بدون آمادگی حرکت می‌کردیم، ممکن بود در اثر طوفان و گردباد شدید جان خود را از دست بدهیم",
+      englishContext: "The weather conditions were dangerous; in other words, if we had moved without preparation, we might have lost our lives due to the storm and severe tornado.",
+      audio: "07.wav"
+    },
+    {
+      word: "پیشرُو",
+      correct: "pioneer",
+      distractors: ["memory", "exciting"],
+      farsiContext: "او به عنوان پیشرُو در فناوری پزشکی صحرایی، واحدهای جراحی قابل حمل را معرفی کرد و این نوآوری‌ جان بسیاری از سربازان را نجات داد",
+      englishContext: "He was a pioneer in battlefield medical technology, introducing portable surgical units that saved the lives of many soldiers.",
+      audio: "08.wav"
+    },
+    {
+      word: "تَحَوُّل",
+      correct: "transformation",
+      distractors: ["order", "artificial intelligence"],
+      farsiContext: "کشورها پس از پایان جنگ جهانی دوم، وارد یک تَحَوُّل عمیق  شدند و همین تغییرات، مسیر توسعهٔ اقتصادی را نیز دگرگون کرد",
+      englishContext: "After World War II, countries underwent a profound transformation, and these changes also altered the course of economic development.",
+      audio: "09.wav"
+    },
+    {
+      word: "تَسخیر کَردَن",
+      correct: "to conquer",
+      distractors: ["exciting", "creative"],
+      farsiContext: "هدف ارتش تَسخیر کَردَن یک منطقه استراتژیک بود، اما این کار نیاز به هماهنگی دقیق بین نیروها داشت",
+      englishContext: "The army aimed to conquer a strategic area, but this required precise coordination among the forces.",
+      audio: "10.wav"
+    },
+    {
+      word: "جَذّاب",
+      correct: "attractive, appealing",
+      distractors: ["deliberate", "to wait"],
+      farsiContext: "این برنامهٔ آموزشی برای نیروهای تازه‌وارد بسیار جَذّاب بود و برای سربازان باتجربه نیز فرصتی برای ارتقای مهارت‌های رهبری فراهم می‌کرد",
+      englishContext: "This training program was very attractive to new recruits and also provided experienced soldiers with opportunities to improve leadership skills.",
+      audio: "11.wav"
+    },
+    {
+      word: "حافِظِه",
+      correct: "memory",
+      distractors: ["virtual", "special"],
+      farsiContext: "حافِظِهٔ سربازان در حفظ کردن مختصات جغرافیای و نظامی می‌تواند باعث موفقیت یا شکست در عملیات شود",
+      englishContext: "Soldiers’ memory in remembering geographic and military coordinates can lead to success or failure in operations.",
+      audio: "12.wav"
+    },
+    {
+      word: "حَسّاس",
+      correct: "sensitive",
+      distractors: ["fertility", "pioneer"],
+      farsiContext: "ماموریت نمایندگان آمریکا شامل مذاکراتی بسیار حَسّاس با  نمایندگان ایرانی بود که حتی یک سوءتفاهم کوچک می‌توانست توافق نامه هسته ای را از بین ببرد",
+      englishContext: "The U.S. representatives’ mission involved very sensitive negotiations with Iranian representatives, where even a small misunderstanding could have destroyed the nuclear agreement.",
+      audio: "13.wav"
+    },
+    {
+      word: "خَلّاق",
+      correct: "creative",
+      distractors: ["late", "humanoid"],
+      farsiContext: "او راهکاری خَلّاق برای عبور از رودخانه ارائه داد که هم زمان کمتری گرفت و هم خطرات را کاهش داد",
+      englishContext: "He proposed a creative way to cross the river, which took less time and reduced risks.",
+      audio: "14.wav"
+    },
+    {
+      word: "شِگِفت‌اَنگیز",
+      correct: "amazing",
+      distractors: ["sample", "order"],
+      farsiContext: "قابلیت سازگاری سریع تیم با شرایط جدید نظامی بسیار شِگِفت‌اَنگیز بود و فرماندهان را تحت تأثیر قرار داد",
+      englishContext: "The team's quick adaptation to the new military conditions was amazing and impressed the commanders.",
+      audio: "15.wav"
+    },
+    {
+      word: "عَلاقِمَند",
+      correct: "interested",
+      distractors: ["deliberate", "exciting"],
+      farsiContext: "دانشجویان بسیار عَلاقِمَند به یادگیری زبان خارجی بودند و حتی بعد از کلاس هم برای تمرین می‌ماندند",
+      englishContext: "The students were very interested in learning foreign languages and even stayed after class to practice.",
+      audio: "16.wav"
+    },
+    {
+      word: "مَجازی",
+      correct: "virtual",
+      distractors: ["birth", "to wait"],
+      farsiContext: "از طریق شبیه‌سازی‌های مَجازی، سربازان می‌توانستند پیش از ورود به میدان، عملیات پیچیده را تمرین کنند",
+      englishContext: "Through virtual simulations, soldiers could rehearse complex operations before entering the field.",
+      audio: "17.wav"
+    },
+    {
+      word: "مُجَهَّز‌ به",
+      correct: "equipped",
+      distractors: ["to conquer", "rescue worker"],
+      farsiContext: "کاروان نظامی به دستگاه‌های دید در شب مُجَهَّز‌ بود و هر خودرو تجهیزات پیشرفته نظامی حمل می‌کرد",
+      englishContext: "The military convoy was equipped with night-vision devices, and each vehicle carried advanced military equipment.",
+      audio: "18.wav"
+    },
+    {
+      word: "مُورِدِ تَوَجُّه قَرار گِرِفتَن",
+      correct: "to be considered",
+      distractors: ["sample", "pioneer"],
+      farsiContext: "طرح حمله به تاًسیسات هسته ای ایران به دقت مُورِدِ تَوَجُّه قَرار گِرفت و پس از چند اصلاح، مجوز نهایی دریافت کرد",
+      englishContext: "The plan to attack Iran’s nuclear facilities was carefully considered and, after several revisions, received final approval.",
+      audio: "19.wav"
+    },
+    {
+      word: "نُسخِه پیچیدَن",
+      correct: "to fill a prescription",
+      distractors: ["honor", "fertility"],
+      farsiContext: "داروساز با تجربه توانست در شرایط بحرانی، برای بیماران مجروح به‌سرعت نُسخِه پیچیده و همزمان داروهای کمیاب را بین آنان توزیع کند",
+      englishContext: "The experienced pharmacist was able to quickly fill prescriptions for injured patients and simultaneously distribute scarce medicines among them.",
+      audio: "20.wav"
+    },
+    {
+      word: "نَظم",
+      correct: "order",
+      distractors: ["exciting", "creative"],
+      farsiContext: "حفظ نَظم در اردوگاه به ‌ویژه هنگام ورود نیروهای نظامی جدید اهمیت فراوانی دارد",
+      englishContext: "Maintaining order in the camp is especially important when new military forces arrive.",
+      audio: "21.wav"
+    },
+    {
+      word: "نِمونِه",
+      correct: "sample",
+      distractors: ["to conquer", "humanoid"],
+      farsiContext: "کارشناس یک نِمونِه از خاک برداشت و آزمایشگاه وجود مواد خطرناک را تأیید کرد",
+      englishContext: "The expert took a sample of soil, and the laboratory confirmed the presence of hazardous materials.",
+      audio: "22.wav"
+    },
+    {
+      word: "هوشِ مَصنوعی",
+      correct: "artificial intelligence",
+      distractors: ["to wait", "honor"],
+      farsiContext: "سیستم نظارت با استفاده از هوشِ مَصنوعی الگوهای حرکتی غیرعادی را شناسایی کرده و بلافاصله به تیم هشدار می دهد",
+      englishContext: "The surveillance system used artificial intelligence to detect unusual movement patterns and immediately alerted the team.",
+      audio: "23.wav"
+    },
+    {
+      word: "هَیَجان‌اَنگیز",
+      correct: "exciting",
+      distractors: ["pioneer", "memory"],
+      farsiContext: "این تمرین برای نیروهای تازه‌کار بسیار هَیَجان‌اَنگیز بود، اما آن‌ها را مجبور کرد که در شرایط فشار نیز آرامش خود را حفظ کنند",
+      englishContext: "This exercise was very exciting for the new soldiers but forced them to maintain calm even under pressure.",
+      audio: "24.wav"
+    }
+  ];
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  const vocabWordElem = document.getElementById("vocab-word");
+  const answersElem = document.getElementById("answers");
+  const farsiContextElem = document.getElementById("farsi-context");
+  const englishContextElem = document.getElementById("english-context");
+  const audioPlayer = document.getElementById("audio-player");
+  const backBtn = document.getElementById("back-btn");
+  const nextBtn = document.getElementById("next-btn");
+  const progressText = document.getElementById("progress-text");
+  const revealBtn = document.getElementById("reveal-btn");
+
+  let currentChances = 0;
+  let answeredCorrectly = false;
+
+  function loadWord(index) {
+    const vocab = vocabData[index];
+    currentChances = 0;
+    answeredCorrectly = false;
+
+    vocabWordElem.textContent = vocab.word;
+
+    let options = [
+      { text: vocab.correct, isCorrect: true },
+      { text: vocab.distractors[0], isCorrect: false },
+      { text: vocab.distractors[1], isCorrect: false },
+    ];
+
+    options = shuffleArray(options);
+
+    answersElem.innerHTML = "";
+    const colors = ["color-blue", "color-orange", "color-purple"];
+    options.forEach((option, idx) => {
+      const div = document.createElement("div");
+      div.className = `answer-box ${colors[idx]}`;
+      div.textContent = option.text;
+      div.style.justifyContent = "center";
+      div.dataset.isCorrect = option.isCorrect;
+      div.dataset.index = idx;
+
+      let feedbackSpan = document.createElement("span");
+      feedbackSpan.className = "feedback";
+      div.appendChild(feedbackSpan);
+
+      div.addEventListener("click", () => {
+        if (answeredCorrectly) return;
+        if (div.classList.contains("disabled")) return;
+
+        currentChances++;
+
+        if (option.isCorrect) {
+          div.querySelector(".feedback").textContent = "✅";
+          answeredCorrectly = true;
+          disableAllExcept(div);
+        } else {
+          div.querySelector(".feedback").textContent = "❌";
+
+          if (currentChances >= 2) {
+            showCorrectAnswer();
+            disableAllExcept(null);
+          } else {
+            div.classList.add("disabled");
+          }
+        }
+      });
+
+      answersElem.appendChild(div);
+    });
+
+    farsiContextElem.textContent = vocab.farsiContext;
+    farsiContextElem.classList.remove("context-clear");
+    englishContextElem.textContent = "";
+    revealBtn.disabled = false;
+
+    audioPlayer.src = vocab.audio;
+    audioPlayer.load();
+
+    progressText.textContent = `Vocabulary ${index + 1} of ${totalWords}`;
+    backBtn.disabled = index === 0;
+    nextBtn.disabled = index === totalWords - 1;
+  }
+
+  function disableAllExcept(exceptDiv) {
+    const answerBoxes = answersElem.querySelectorAll(".answer-box");
+    answerBoxes.forEach(box => {
+      if (box !== exceptDiv) {
+        box.classList.add("disabled");
+      }
+    });
+  }
+
+  function showCorrectAnswer() {
+    const answerBoxes = answersElem.querySelectorAll(".answer-box");
+    answerBoxes.forEach(box => {
+      if (box.dataset.isCorrect === "true") {
+        box.querySelector(".feedback").textContent = "✅";
+      }
+    });
+  }
+
+  revealBtn.addEventListener("click", () => {
+    farsiContextElem.classList.add("context-clear");
+    englishContextElem.textContent = vocabData[currentIndex].englishContext;
+    revealBtn.disabled = true;
+  });
+
+  backBtn.addEventListener("click", () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      loadWord(currentIndex);
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (currentIndex < totalWords - 1) {
+      currentIndex++;
+      loadWord(currentIndex);
+    }
+  });
+
+  loadWord(currentIndex);
+</script>
+
+</body>
+</html>
